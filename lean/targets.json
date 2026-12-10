@@ -24,6 +24,30 @@
           "value": "该猜想确定了由复合方程隐式定义的级数在每个次数上的模 2 系数，将 OEIS 所列有限项呈现的规律推广到全部正下标。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed by an antecedent and index one belongs to the conclusion. The inner series starts in degree at least two.",
+        "correspondence": {
+          "conclusion": "The conclusion is Odd (coeff n A) for every natural-number index n with 1 ≤ n, which corresponds to the source positive integers.",
+          "correspondence": "Both decoded languages, the frozen README and Target preserve the coefficient ring, zero term, composition equation and universal parity conclusion.",
+          "definitions": "The coefficient a(n) is coeff n A in PowerSeries ℤ, with X for x and subst for formal composition.",
+          "hypotheses": "The source sum starts at degree one. The zero constant coefficient and the defining composition identity give the two antecedents.",
+          "reviewer": "site-review-HuknuhOTLtFxKVPR4PQG4kHayIr1kp1iUALVv0zKbT8",
+          "scope": "The source displays the branch with linear coefficient one. Changing x to −x identifies the two possible signs for parity. The second COMMENTS item records a separate conjecture.",
+          "source_statement": "OEIS A396843, first COMMENTS item, reads “Conjecture: all terms are odd.” The sequence name, OFFSET, FORMULA and EXAMPLE specify the generating series."
+        },
+        "dependencies": "The target uses Mathlib power series and integer oddness. The separate solution uses the fixed TrureTuring proof.",
+        "domains": "A ranges over integer formal power series and n over natural numbers restricted by 1 ≤ n.",
+        "evidence": {
+          "audit_sha256": "bae1864e2f4d61790e7e2d2356fd7e35edfc83da430e1114702ddf22895d4026",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91c533c98f85cb5095105c99f6b5323c1bd4c874fdbadf3b290f896e20973ed7"
+        },
+        "nonvacuity": "The source exhibits the branch beginning with x. In degree d+1 for d ≥ 2 the composition coefficient is a(d) plus an integer fixed by earlier terms, so successive integral choices construct that branch.",
+        "preparer": "site-publication-62069f2a5f52ebf1c9a29f32e0f7ebe4d36d5ca7",
+        "reviewer": "site-review-HuknuhOTLtFxKVPR4PQG4kHayIr1kp1iUALVv0zKbT8",
+        "source_sha256": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1",
+        "target_digest": "99849039c279996f8b4e84f2138864f2d39f009da1e02f88892e11f1b4445f2e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "62069f2a5f52ebf1c9a29f32e0f7ebe4d36d5ca7",
         "sha256": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99849039c279996f8b4e84f2138864f2d39f009da1e02f88892e11f1b4445f2e"
     }
   }
