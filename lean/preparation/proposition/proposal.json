@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series over $\\mathbb{Z}$ satisfying",
+      "id": "integer-series",
+      "lean_fragment": "∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has zero constant coefficient.",
+      "id": "zero-constant",
+      "lean_fragment": "constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA\\bigl(xA(x)-3xA(x)^2\\bigr)=x^2.\n$$",
+      "id": "formal-composition",
+      "lean_fragment": "A.subst (X * A - 3 * X * A ^ 2) = X ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(n)$ is odd for every integer $n\\ge 1$.",
+      "id": "positive-index-oddness",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → Odd (coeff n A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62069f2a5f52ebf1c9a29f32e0f7ebe4d36d5ca7",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the claim as universal parity of all positive-index coefficients of any integer formal power series satisfying the defining hypotheses.",
+      "credit": "The fixed dossier credits Paul D. Hanna for the OEIS conjecture. The fixed TrureTuring declaration hanna_conjecture gives its Lean proof.",
+      "motivation": "OEIS A396843 defines an integer series by a compositional identity. Hanna conjectures that the observed oddness extends to all terms.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a formal power series over $\\mathbb{Z}$ satisfying\n$$\nA\\bigl(xA(x)-3xA(x)^2\\bigr)=x^2.\n$$\nShow that $a(n)$ is odd for every integer $n\\ge 1$.",
+      "title": "Hanna’s all-odd-coefficients conjecture for OEIS A396843"
+    },
+    "zh": {
+      "contribution": "Lean 将猜想写成全称蕴含，断言每个满足定义条件的整数系数形式幂级数在全部正下标处的系数均为奇数。",
+      "credit": "固定档案将原猜想归于 Paul D. Hanna。完整的 Lean 证明来自 TrureTuring 的固定声明 hanna_conjecture。",
+      "motivation": "OEIS A396843 以形式幂级数复合恒等式定义数列。Hanna 猜测已列各项的奇性延续到所有正下标。",
+      "statement": "设整数系数形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 满足\n$$\nA\\bigl(xA(x)-3xA(x)^2\\bigr)=x^2.\n$$\n证明对每个整数 $n\\ge 1$，$a(n)$ 都是奇数。",
+      "title": "Hanna 的 OEIS A396843 全奇系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121636-FB88-HannaA396843AllOddCoefficients",
+  "review_scope": {
+    "boundary_cases": "Degree zero is fixed by an antecedent and index one belongs to the conclusion. The inner series starts in degree at least two.",
+    "correspondence": {
+      "conclusion": "The conclusion is Odd (coeff n A) for every natural-number index n with 1 ≤ n, which corresponds to the source positive integers.",
+      "correspondence": "Both decoded languages, the frozen README and Target preserve the coefficient ring, zero term, composition equation and universal parity conclusion.",
+      "definitions": "The coefficient a(n) is coeff n A in PowerSeries ℤ, with X for x and subst for formal composition.",
+      "hypotheses": "The source sum starts at degree one. The zero constant coefficient and the defining composition identity give the two antecedents.",
+      "reviewer": "site-review-HuknuhOTLtFxKVPR4PQG4kHayIr1kp1iUALVv0zKbT8",
+      "scope": "The source displays the branch with linear coefficient one. Changing x to −x identifies the two possible signs for parity. The second COMMENTS item records a separate conjecture.",
+      "source_statement": "OEIS A396843, first COMMENTS item, reads “Conjecture: all terms are odd.” The sequence name, OFFSET, FORMULA and EXAMPLE specify the generating series."
+    },
+    "dependencies": "The target uses Mathlib power series and integer oddness. The separate solution uses the fixed TrureTuring proof.",
+    "domains": "A ranges over integer formal power series and n over natural numbers restricted by 1 ≤ n.",
+    "nonvacuity": "The source exhibits the branch beginning with x. In degree d+1 for d ≥ 2 the composition coefficient is a(d) plus an integer fixed by earlier terms, so successive integral choices construct that branch.",
+    "preparer": "site-publication-62069f2a5f52ebf1c9a29f32e0f7ebe4d36d5ca7",
+    "reviewer": "site-review-HuknuhOTLtFxKVPR4PQG4kHayIr1kp1iUALVv0zKbT8",
+    "source_sha256": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1",
+    "target_digest": "99849039c279996f8b4e84f2138864f2d39f009da1e02f88892e11f1b4445f2e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396843, first COMMENTS item, “Conjecture: all terms are odd.” The sequence name gives the defining equation, FORMULA and EXAMPLE give the generating series, and OFFSET starts it at 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A396843. TrureTuring’s fixed Lean declaration hanna_conjecture proves the oddness of every positive-degree coefficient from the defining equation and the zero constant coefficient.",
+    "revision": "62069f2a5f52ebf1c9a29f32e0f7ebe4d36d5ca7",
+    "sha256": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1"
+  },
+  "source_digest": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1",
+  "sources": {
+    "README.md": {
+      "sha256": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    A.subst (X * A - 3 * X * A ^ 2) = X ^ 2 →\n    ∀ n : ℕ, 1 ≤ n → Odd (coeff n A)\n",
+    "state": "preparing",
+    "target_digest": "99849039c279996f8b4e84f2138864f2d39f009da1e02f88892e11f1b4445f2e"
+  },
+  "target_id": "proposition"
+}

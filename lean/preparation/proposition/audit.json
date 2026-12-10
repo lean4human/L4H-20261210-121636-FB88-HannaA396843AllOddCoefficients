@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source OFFSET and summation both start at degree one, with degree zero fixed by the hypotheses.",
+      "clause": "integer-series",
+      "conclusion": "The claim concerns the coefficients of the original series A, as specified by FORMULA and the first COMMENTS item.",
+      "definitions": "The FORMULA expansion identifies a(n) with coeff n A and x with the formal indeterminate X.",
+      "dependencies": "Mathlib supplies the coefficient maps and the formal power series over the integers.",
+      "hypotheses": "The expansion starts in degree one. The series type is PowerSeries ℤ and the fixed degree-zero coefficient is expressed separately.",
+      "nonvacuity": "EXAMPLE displays the branch beginning with x. For d ≥ 2, comparing degree d+1 of the composition determines a(d) from earlier coefficients with coefficient one, giving an integral choice at each step.",
+      "quantifiers": "The outer binder is universal over integer formal series A, whose coefficients are indexed by nonnegative degrees.",
+      "scope_and_credit": "Hanna’s OEIS entry specifies the series. The fixed dossier adopts integer solutions of the equation, with the two possible linear signs equivalent for parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is the constant coefficient. The factor X in both terms of the inner difference also makes its constant coefficient zero.",
+      "clause": "zero-constant",
+      "conclusion": "The zero-constant condition combines with the composition equality as hypotheses for oddness in all positive degrees.",
+      "definitions": "constantCoeff A is the integer coefficient of degree zero, omitted from the source series expansion.",
+      "dependencies": "The coefficient and multiplication operations in this condition are supplied by Mathlib formal power series.",
+      "hypotheses": "The antecedent constantCoeff A = 0 expresses the exact zero-constant condition in the README and the degree-one start in FORMULA.",
+      "nonvacuity": "The displayed branch begins with x. Choosing successive coefficients according to the defining equation retains its fixed zero constant term.",
+      "quantifiers": "The zero constant term restricts every A in the outer binder before quantifying the index n.",
+      "scope_and_credit": "The zero-constant condition comes from the source expansion and recurs explicitly in the fixed upstream statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner argument has order at least two. Comparing degree two yields a(1)²=1, with both signs included.",
+      "clause": "formal-composition",
+      "conclusion": "The full identity is a hypothesis for oddness of the coefficients of A itself.",
+      "definitions": "A.subst takes X * A - 3 * X * A ^ 2 as its full argument. The square of A is the ordinary series product, and X ^ 2 is the right side.",
+      "dependencies": "Formal composition uses Mathlib substitution, with the inner constant coefficient zero.",
+      "hypotheses": "The source gives equality of the whole formal series, as frozen in Lean, with zero inner constant coefficient ensured by the factors X.",
+      "nonvacuity": "EXAMPLE exhibits the positive branch. For d ≥ 2, a(d) enters degree d+1 of its composite through the linear outer term, with coefficient one.",
+      "quantifiers": "The identity is imposed for each integer formal series A under the zero-constant antecedent before any coefficient index is selected.",
+      "scope_and_credit": "The sequence name and EXAMPLE give this identity. The sign change x ↦ −x preserves it and preserves parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and its coefficient is ±1. Degree zero lies outside the conclusion by OFFSET and FORMULA.",
+      "clause": "positive-index-oddness",
+      "conclusion": "The direction is positive universal oddness, as stated in the first COMMENTS item.",
+      "definitions": "Odd (coeff n A) asserts that the integer a(n) in FORMULA is odd.",
+      "dependencies": "Integer Odd is from Mathlib. The fixed TrureTuring theorem directly inhabits the proposition with the same antecedents.",
+      "hypotheses": "The conclusion applies under the integer domain, zero constant coefficient, and composition equality, with all indices meeting the source lower bound.",
+      "nonvacuity": "The defining composition and its integral normalized coefficient construction supply the example branch and an index at each positive degree.",
+      "quantifiers": "All n : ℕ with 1 ≤ n are quantified for each series meeting both antecedents, matching the source positive integer indices.",
+      "scope_and_credit": "The fixed dossier attributes the parity conjecture to Hanna. TrureTuring is credited for the later proof, and the modulo-nine conjecture has its own source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91c533c98f85cb5095105c99f6b5323c1bd4c874fdbadf3b290f896e20973ed7",
+  "repository": "lean4human/L4H-20261210-121636-FB88-HannaA396843AllOddCoefficients",
+  "reviewer_operation": "site-review-HuknuhOTLtFxKVPR4PQG4kHayIr1kp1iUALVv0zKbT8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence name and EXAMPLE of OEIS A396843 give the composition identity. FORMULA supplies the series expansion, OFFSET fixes the first index, and the first COMMENTS item gives universal oddness. These pieces account for the integer domain, zero constant coefficient, defining identity and positive-index parity. The source exhibits a(1)=1. The degree-two equation forces a(1)²=1 and the sign change x ↦ −x preserves the defining identity and parity. On the positive branch a first coefficient difference in degree d ≥ 2 would appear in degree d+1 of the composite, since terms from the first outer coefficient difference have order at least 2d. Thus the scope covers the same parity assertion. The AUTHOR field names Hanna and the fixed dossier attributes the first comment to him. The separate modulo-nine comment is addressed in the review evidence.",
+  "source_digest": "6d0fd6079de75aa91eaa5e713f417cfcf636788917f046102ef76022575706e1",
+  "target_id": "proposition"
+}
